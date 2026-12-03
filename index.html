@@ -35,19 +35,21 @@
             justify-content: center;
             align-items: center;
             height: 100vh;
+            width: 100vw;
             overflow: hidden;
         }
 
         .dashboard-container {
             width: 98vw;
-            height: 55.125vw;
-            max-height: 98vh;
-            max-width: 174.22vh;
+            height: 97vh;
+            max-width: 1920px;
+            max-height: 1080px;
             background-color: var(--bg-color);
             display: flex;
             flex-direction: column;
-            gap: 1.5vh;
-            padding: 1.5vh;
+            gap: 1.4vh;
+            padding: 1.4vh 1.2vw;
+            overflow: hidden;
         }
 
         .header {
@@ -55,46 +57,48 @@
             justify-content: space-between;
             align-items: center;
             background-color: var(--panel-bg);
-            padding: 1.2vh 1.6vw;
+            padding: 1vh 1.1vw;
             border-radius: 8px;
             border: 1px solid var(--border);
-            height: 8vh;
-            gap: 1vw;
+            height: 7.5vh;
+            gap: 0.8vw;
+            width: 100%;
+            min-width: 0;
         }
 
         .title-group {
             display: flex;
             align-items: center;
-            gap: 1vw;
+            gap: 0.7vw;
             flex-shrink: 0;
         }
 
         .header h1 {
-            font-size: 2.1vh;
+            font-size: clamp(14px, 1.9vh, 22px);
             font-weight: 600;
             color: #ffffff;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             white-space: nowrap;
         }
 
         .live-badge {
             display: flex;
             align-items: center;
-            gap: 0.45vw;
+            gap: 0.4vw;
             background: rgba(3, 218, 198, 0.12);
             border: 1px solid rgba(3, 218, 198, 0.35);
             color: var(--accent-secondary);
-            padding: 0.45vh 0.8vw;
+            padding: 0.4vh 0.65vw;
             border-radius: 20px;
-            font-size: 1.15vh;
+            font-size: clamp(10px, 1.1vh, 12px);
             font-weight: 700;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             white-space: nowrap;
         }
 
         .live-dot {
-            width: 0.75vh;
-            height: 0.75vh;
+            width: 7px;
+            height: 7px;
             background-color: var(--accent-secondary);
             border-radius: 50%;
             animation: pulse 2s infinite;
@@ -109,19 +113,22 @@
         .controls {
             display: flex;
             align-items: center;
-            gap: 0.6vw;
-            flex-wrap: nowrap;
+            justify-content: flex-end;
+            gap: 0.45vw;
+            flex: 1;
+            min-width: 0;
         }
 
         .filter-control {
             background-color: #2a2a2a;
             color: var(--text-main);
             border: 1px solid var(--border);
-            padding: 0.65vh 0.65vw;
+            padding: 0 0.5vw;
             border-radius: 4px;
-            font-size: 1.2vh;
+            font-size: clamp(11px, 1.15vh, 13px);
             outline: none;
-            height: 3.6vh;
+            height: 3.5vh;
+            min-width: 0;
             transition: border-color 0.2s;
         }
 
@@ -132,22 +139,25 @@
 
         select.filter-control {
             cursor: pointer;
-            max-width: 10.5vw;
+            flex: 0 1 8.5vw;
+            text-overflow: ellipsis;
         }
 
         .date-group {
             display: flex;
             align-items: center;
-            gap: 0.3vw;
+            gap: 0.25vw;
             background-color: #2a2a2a;
             border: 1px solid var(--border);
             border-radius: 4px;
-            padding: 0 0.5vw;
-            height: 3.6vh;
+            padding: 0 0.4vw;
+            height: 3.5vh;
+            flex-shrink: 1;
+            min-width: 0;
         }
 
         .date-group span {
-            font-size: 1.1vh;
+            font-size: clamp(10px, 1.05vh, 12px);
             color: var(--text-muted);
             font-weight: 600;
         }
@@ -156,24 +166,28 @@
             background: transparent;
             border: none;
             color: var(--text-main);
-            font-size: 1.12vh;
+            font-size: clamp(10px, 1.08vh, 12px);
             outline: none;
-            width: 6.8vw;
+            width: 5.8vw;
+            min-width: 82px;
             cursor: pointer;
         }
 
         .date-input::-webkit-calendar-picker-indicator {
             filter: invert(0.8);
             cursor: pointer;
+            margin-left: -4px;
         }
 
         .autocomplete-wrapper {
             position: relative;
-            display: inline-block;
+            flex: 1 1 10vw;
+            max-width: 12vw;
+            min-width: 110px;
         }
 
         .autocomplete-input {
-            width: 12.5vw;
+            width: 100%;
         }
 
         .suggestions-list {
@@ -181,6 +195,7 @@
             top: calc(100% + 4px);
             left: 0;
             width: 18vw;
+            min-width: 240px;
             max-height: 28vh;
             overflow-y: auto;
             background-color: #242424;
@@ -228,22 +243,22 @@
             background-color: var(--accent);
             color: #000;
             border: none;
-            padding: 0 1vw;
-            height: 3.6vh;
+            padding: 0 0.7vw;
+            height: 3.5vh;
             border-radius: 4px;
             cursor: pointer;
             font-weight: bold;
-            font-size: 1.2vh;
+            font-size: clamp(11px, 1.15vh, 13px);
             transition: all 0.2s;
             display: flex;
             align-items: center;
             justify-content: center;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .btn:hover {
             background-color: #d1a3ff;
-            transform: scale(1.02);
         }
 
         .btn-secondary {
@@ -268,32 +283,37 @@
 
         .kpi-row {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.5vw;
-            height: 12vh;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.2vw;
+            height: 11.5vh;
+            width: 100%;
         }
 
         .kpi-card {
             background-color: var(--panel-bg);
-            padding: 1.5vh 1.5vw;
+            padding: 1.3vh 1.3vw;
             border-radius: 8px;
             border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
             justify-content: center;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            min-width: 0;
         }
 
         .kpi-title {
-            font-size: 1.3vh;
+            font-size: 1.25vh;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.5vh;
+            letter-spacing: 0.9px;
+            margin-bottom: 0.4vh;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .kpi-value {
-            font-size: 3.5vh;
+            font-size: 3.3vh;
             font-weight: bold;
             color: var(--accent-secondary);
             white-space: nowrap;
@@ -302,9 +322,9 @@
         }
 
         .kpi-sub {
-            font-size: 1.2vh;
+            font-size: 1.15vh;
             color: var(--text-muted);
-            margin-top: 0.5vh;
+            margin-top: 0.4vh;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -312,29 +332,33 @@
 
         .content-area {
             display: flex;
-            gap: 1.5vw;
+            gap: 1.2vw;
             flex: 1;
             min-height: 0;
+            width: 100%;
         }
 
         .charts-column {
             flex: 2;
             display: grid;
-            grid-template-rows: 1fr 1fr;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5vh;
+            grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 1.4vh;
             min-height: 0;
+            min-width: 0;
         }
 
         .chart-container {
             background-color: var(--panel-bg);
-            padding: 1.5vh;
+            padding: 1.3vh 1.1vw;
             border-radius: 8px;
             border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
             position: relative;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            min-height: 0;
+            min-width: 0;
         }
 
         .chart-container.wide {
@@ -342,41 +366,44 @@
         }
 
         .chart-title {
-            font-size: 1.55vh;
-            margin-bottom: 1vh;
+            font-size: 1.45vh;
+            margin-bottom: 0.8vh;
             text-align: center;
             color: var(--text-muted);
             font-weight: 500;
+            white-space: nowrap;
         }
 
         .canvas-wrapper {
             flex: 1;
             position: relative;
             min-height: 0;
+            width: 100%;
         }
 
         .table-column {
             flex: 1;
             background-color: var(--panel-bg);
-            padding: 1.5vh;
+            padding: 1.3vh 1vw;
             border-radius: 8px;
             border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3);
             min-height: 0;
+            min-width: 0;
         }
 
         .table-header-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 1vh;
+            margin-bottom: 0.8vh;
             gap: 0.6vw;
         }
 
         .table-title {
-            font-size: 1.55vh;
+            font-size: 1.45vh;
             color: var(--text-muted);
             font-weight: 500;
             white-space: nowrap;
@@ -386,10 +413,11 @@
             background-color: #2a2a2a;
             border: 1px solid var(--border);
             color: var(--text-main);
-            padding: 0.55vh 0.7vw;
+            padding: 0.5vh 0.65vw;
             border-radius: 4px;
             font-size: 1.15vh;
-            width: 11vw;
+            width: 10vw;
+            min-width: 100px;
             outline: none;
         }
 
@@ -407,11 +435,11 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 1.2vh;
+            font-size: 1.18vh;
         }
 
         th, td {
-            padding: 1vh 0.5vw;
+            padding: 0.9vh 0.45vw;
             text-align: left;
             border-bottom: 1px solid var(--border);
         }

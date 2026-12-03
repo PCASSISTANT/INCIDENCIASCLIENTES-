@@ -3,33 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard de Seguimiento - Control de Producción</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <title>KPI Dashboard: TOP OFFENDERS</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
-            --bg-color: #0e1014;
-            --panel-bg: #16191f;
-            --panel-hover: #1c2028;
-            --text-main: #eef1f5;
-            --text-muted: #8c95a3;
-            --accent: #a78bfa;
-            --accent-secondary: #2dd4bf;
-            --warning: #fbbf24;
-            --danger: #f87171;
-            --border: #272c36;
+            --bg-color: #121212;
+            --panel-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #9e9e9e;
+            --accent: #bb86fc;
+            --accent-secondary: #03dac6;
+            --danger: #cf6679;
+            --warning: #ffb74d;
+            --border: #333333;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
@@ -50,8 +46,8 @@
             background-color: var(--bg-color);
             display: flex;
             flex-direction: column;
-            gap: 1.1vh;
-            padding: 1.1vh;
+            gap: 1.5vh;
+            padding: 1.5vh;
         }
 
         .header {
@@ -59,81 +55,79 @@
             justify-content: space-between;
             align-items: center;
             background-color: var(--panel-bg);
-            padding: 0.9vh 1.3vw;
+            padding: 1.2vh 1.6vw;
             border-radius: 8px;
             border: 1px solid var(--border);
-            height: 7.2vh;
-            gap: 0.8vw;
+            height: 8vh;
+            gap: 1vw;
         }
 
         .title-group {
             display: flex;
             align-items: center;
-            gap: 0.9vw;
+            gap: 1vw;
             flex-shrink: 0;
         }
 
         .header h1 {
-            font-size: 1.85vh;
-            font-weight: 700;
+            font-size: 2.1vh;
+            font-weight: 600;
             color: #ffffff;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
         }
 
         .live-badge {
             display: flex;
             align-items: center;
-            gap: 0.4vw;
-            background: rgba(45, 212, 191, 0.1);
-            border: 1px solid rgba(45, 212, 191, 0.28);
+            gap: 0.45vw;
+            background: rgba(3, 218, 198, 0.12);
+            border: 1px solid rgba(3, 218, 198, 0.35);
             color: var(--accent-secondary);
-            padding: 0.35vh 0.7vw;
-            border-radius: 4px;
-            font-size: 1.05vh;
+            padding: 0.45vh 0.8vw;
+            border-radius: 20px;
+            font-size: 1.15vh;
             font-weight: 700;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
+            letter-spacing: 0.6px;
             white-space: nowrap;
         }
 
         .live-dot {
-            width: 0.65vh;
-            height: 0.65vh;
+            width: 0.75vh;
+            height: 0.75vh;
             background-color: var(--accent-secondary);
             border-radius: 50%;
             animation: pulse 2s infinite;
         }
 
         @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.65); }
-            70% { box-shadow: 0 0 0 5px rgba(45, 212, 191, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(3, 218, 198, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(3, 218, 198, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(3, 218, 198, 0); }
         }
 
         .controls {
             display: flex;
             align-items: center;
-            gap: 0.5vw;
+            gap: 0.6vw;
             flex-wrap: nowrap;
         }
 
         .filter-control {
-            background-color: #1e222a;
+            background-color: #2a2a2a;
             color: var(--text-main);
             border: 1px solid var(--border);
-            padding: 0.55vh 0.6vw;
-            border-radius: 5px;
-            font-size: 1.12vh;
+            padding: 0.65vh 0.65vw;
+            border-radius: 4px;
+            font-size: 1.2vh;
             outline: none;
-            transition: border-color 0.2s, background-color 0.2s;
-            height: 3.4vh;
+            height: 3.6vh;
+            transition: border-color 0.2s;
         }
 
         .filter-control:hover,
         .filter-control:focus {
             border-color: var(--accent);
-            background-color: #242933;
         }
 
         select.filter-control {
@@ -144,28 +138,27 @@
         .date-group {
             display: flex;
             align-items: center;
-            gap: 0.25vw;
-            background-color: #1e222a;
+            gap: 0.3vw;
+            background-color: #2a2a2a;
             border: 1px solid var(--border);
-            border-radius: 5px;
-            padding: 0 0.45vw;
-            height: 3.4vh;
+            border-radius: 4px;
+            padding: 0 0.5vw;
+            height: 3.6vh;
         }
 
         .date-group span {
-            font-size: 1.02vh;
+            font-size: 1.1vh;
             color: var(--text-muted);
             font-weight: 600;
-            text-transform: uppercase;
         }
 
         .date-input {
             background: transparent;
             border: none;
             color: var(--text-main);
-            font-size: 1.08vh;
+            font-size: 1.12vh;
             outline: none;
-            width: 6.7vw;
+            width: 6.8vw;
             cursor: pointer;
         }
 
@@ -190,10 +183,10 @@
             width: 18vw;
             max-height: 28vh;
             overflow-y: auto;
-            background-color: #1c2028;
+            background-color: #242424;
             border: 1px solid var(--accent);
             border-radius: 6px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
             z-index: 100;
             display: none;
         }
@@ -203,12 +196,12 @@
         }
 
         .suggestion-item {
-            padding: 0.7vh 0.8vw;
+            padding: 0.75vh 0.8vw;
             cursor: pointer;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid var(--border);
             display: flex;
             flex-direction: column;
-            gap: 0.15vh;
+            gap: 0.2vh;
         }
 
         .suggestion-item:last-child {
@@ -217,32 +210,31 @@
 
         .suggestion-item:hover,
         .suggestion-item.highlighted {
-            background-color: rgba(167, 139, 250, 0.16);
+            background-color: rgba(187, 134, 252, 0.16);
         }
 
         .suggestion-main {
-            font-size: 1.15vh;
-            font-weight: 700;
+            font-size: 1.2vh;
+            font-weight: 600;
             color: #ffffff;
         }
 
         .suggestion-sub {
-            font-size: 1.02vh;
+            font-size: 1.08vh;
             color: var(--text-muted);
         }
 
         .btn {
             background-color: var(--accent);
-            color: #0e1014;
+            color: #000;
             border: none;
-            padding: 0 0.8vw;
-            height: 3.4vh;
-            border-radius: 5px;
+            padding: 0 1vw;
+            height: 3.6vh;
+            border-radius: 4px;
             cursor: pointer;
-            font-weight: 700;
-            font-size: 1.12vh;
-            letter-spacing: 0.3px;
-            transition: all 0.15s ease;
+            font-weight: bold;
+            font-size: 1.2vh;
+            transition: all 0.2s;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -250,82 +242,69 @@
         }
 
         .btn:hover {
-            filter: brightness(1.1);
+            background-color: #d1a3ff;
+            transform: scale(1.02);
         }
 
         .btn-secondary {
             background-color: var(--accent-secondary);
-            color: #0e1014;
+            color: #000;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5cf2e3;
         }
 
         .btn-outline {
-            background-color: transparent;
-            color: var(--text-muted);
+            background-color: #2a2a2a;
+            color: var(--text-main);
             border: 1px solid var(--border);
         }
 
         .btn-outline:hover {
-            color: var(--text-main);
+            background-color: #353535;
             border-color: var(--text-muted);
-            background-color: rgba(255, 255, 255, 0.03);
-        }
-
-        input[type="file"] {
-            display: none;
         }
 
         .kpi-row {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 1.1vw;
-            height: 11.2vh;
+            gap: 1.5vw;
+            height: 12vh;
         }
 
         .kpi-card {
             background-color: var(--panel-bg);
-            padding: 1.1vh 1.3vw;
+            padding: 1.5vh 1.5vw;
             border-radius: 8px;
             border: 1px solid var(--border);
-            border-left: 3px solid var(--accent);
             display: flex;
             flex-direction: column;
             justify-content: center;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-            transition: background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
         }
-
-        .kpi-card:hover {
-            background-color: var(--panel-hover);
-        }
-
-        .kpi-card.danger { border-left-color: var(--danger); }
-        .kpi-card.warning { border-left-color: var(--warning); }
-        .kpi-card.info { border-left-color: var(--accent-secondary); }
 
         .kpi-title {
-            font-size: 1.05vh;
+            font-size: 1.3vh;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.9px;
-            font-weight: 700;
-            margin-bottom: 0.35vh;
+            letter-spacing: 1px;
+            margin-bottom: 0.5vh;
         }
 
         .kpi-value {
-            font-family: 'JetBrains Mono', 'Inter', monospace;
-            font-size: 2.9vh;
-            font-weight: 700;
+            font-size: 3.5vh;
+            font-weight: bold;
             color: var(--accent-secondary);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            line-height: 1.15;
         }
 
         .kpi-sub {
-            font-size: 1.1vh;
+            font-size: 1.2vh;
             color: var(--text-muted);
-            margin-top: 0.35vh;
+            margin-top: 0.5vh;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -333,29 +312,29 @@
 
         .content-area {
             display: flex;
-            gap: 1.1vw;
+            gap: 1.5vw;
             flex: 1;
             min-height: 0;
         }
 
         .charts-column {
-            flex: 1.85;
+            flex: 2;
             display: grid;
             grid-template-rows: 1fr 1fr;
             grid-template-columns: 1fr 1fr;
-            gap: 1.1vh;
+            gap: 1.5vh;
             min-height: 0;
         }
 
         .chart-container {
             background-color: var(--panel-bg);
-            padding: 1.2vh 1.2vw;
+            padding: 1.5vh;
             border-radius: 8px;
             border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
             position: relative;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
         }
 
         .chart-container.wide {
@@ -363,23 +342,11 @@
         }
 
         .chart-title {
-            font-size: 1.25vh;
-            margin-bottom: 0.7vh;
-            color: var(--text-main);
-            font-weight: 700;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .chart-title span {
-            font-size: 1.05vh;
+            font-size: 1.55vh;
+            margin-bottom: 1vh;
+            text-align: center;
             color: var(--text-muted);
-            font-weight: 400;
-            text-transform: none;
-            letter-spacing: 0;
+            font-weight: 500;
         }
 
         .canvas-wrapper {
@@ -389,14 +356,14 @@
         }
 
         .table-column {
-            flex: 1.15;
+            flex: 1;
             background-color: var(--panel-bg);
-            padding: 1.2vh 1vw;
+            padding: 1.5vh;
             border-radius: 8px;
             border: 1px solid var(--border);
             display: flex;
             flex-direction: column;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
             min-height: 0;
         }
 
@@ -404,27 +371,25 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 0.7vh;
-            gap: 0.5vw;
+            margin-bottom: 1vh;
+            gap: 0.6vw;
         }
 
         .table-title {
-            font-size: 1.25vh;
-            color: var(--text-main);
-            font-weight: 700;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
+            font-size: 1.55vh;
+            color: var(--text-muted);
+            font-weight: 500;
             white-space: nowrap;
         }
 
         .table-search {
-            background-color: #1e222a;
+            background-color: #2a2a2a;
             border: 1px solid var(--border);
             color: var(--text-main);
-            padding: 0.45vh 0.65vw;
-            border-radius: 5px;
-            font-size: 1.1vh;
-            width: 10.5vw;
+            padding: 0.55vh 0.7vw;
+            border-radius: 4px;
+            font-size: 1.15vh;
+            width: 11vw;
             outline: none;
         }
 
@@ -436,72 +401,52 @@
             flex: 1;
             overflow-y: auto;
             border: 1px solid var(--border);
-            border-radius: 5px;
+            border-radius: 4px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 1.12vh;
+            font-size: 1.2vh;
         }
 
         th, td {
-            padding: 0.8vh 0.5vw;
+            padding: 1vh 0.5vw;
             text-align: left;
             border-bottom: 1px solid var(--border);
         }
 
         th {
-            background-color: #1e222a;
+            background-color: #2a2a2a;
             color: var(--accent);
             position: sticky;
             top: 0;
             z-index: 1;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 1.02vh;
-            letter-spacing: 0.6px;
+            font-weight: 600;
         }
 
         tbody tr:nth-child(even) {
-            background-color: rgba(255, 255, 255, 0.015);
+            background-color: rgba(255, 255, 255, 0.02);
         }
 
         tbody tr:hover {
-            background-color: rgba(167, 139, 250, 0.08);
+            background-color: rgba(187, 134, 252, 0.1);
         }
 
-        .badge {
-            padding: 0.22vh 0.45vw;
-            border-radius: 4px;
-            font-weight: 700;
-            font-size: 1.02vh;
-            display: inline-block;
-            letter-spacing: 0.3px;
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
         }
-
-        .badge-danger {
-            background: rgba(248, 113, 113, 0.15);
-            color: #fca5a5;
-            border: 1px solid rgba(248, 113, 113, 0.35);
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
         }
-
-        .badge-warning {
-            background: rgba(251, 191, 36, 0.15);
-            color: #fde68a;
-            border: 1px solid rgba(251, 191, 36, 0.35);
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
         }
-
-        .badge-info {
-            background: rgba(167, 139, 250, 0.15);
-            color: #ddd6fe;
-            border: 1px solid rgba(167, 139, 250, 0.35);
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
         }
-
-        ::-webkit-scrollbar { width: 5px; height: 5px; }
-        ::-webkit-scrollbar-track { background: var(--bg-color); }
-        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
         .pdf-mode {
             width: 1920px !important;
@@ -509,7 +454,7 @@
             max-width: none !important;
             max-height: none !important;
             padding: 20px !important;
-            background-color: #0e1014 !important;
+            background-color: #121212 !important;
         }
     </style>
 </head>
@@ -518,7 +463,7 @@
 <div class="dashboard-container" id="dashboard">
     <div class="header">
         <div class="title-group">
-            <h1>KPI DASHBOARD: TOP OFFENDERS</h1>
+            <h1>KPI Dashboard: TOP OFFENDERS</h1>
             <div class="live-badge" id="syncStatus">
                 <span class="live-dot"></span>
                 <span id="syncText">EN VIVO</span>
@@ -531,7 +476,7 @@
                     type="text"
                     id="filterSebangoPN"
                     class="filter-control autocomplete-input"
-                    placeholder="Sebango / NP / NP Cliente..."
+                    placeholder="Sebango / NP / NP Cliente"
                     autocomplete="off"
                     oninput="handlePartInput()"
                     onfocus="showPartSuggestions()"
@@ -573,31 +518,29 @@
 
             <button class="btn btn-outline" onclick="resetFilters()">Limpiar</button>
             <button class="btn" onclick="fetchGoogleSheetData()">Sincronizar</button>
-            <label class="btn btn-outline" for="csvFileInput">CSV</label>
-            <input type="file" id="csvFileInput" accept=".csv" />
-            <button class="btn btn-secondary" onclick="exportPDF()">PDF</button>
+            <button class="btn btn-secondary" onclick="exportPDF()">Download PDF</button>
         </div>
     </div>
 
     <div class="kpi-row">
-        <div class="kpi-card info">
+        <div class="kpi-card">
             <div class="kpi-title">TOTAL ISSUES</div>
             <div class="kpi-value" id="kpi-total">0</div>
             <div class="kpi-sub" id="kpi-total-sub">0 registros filtrados</div>
         </div>
-        <div class="kpi-card danger">
+        <div class="kpi-card">
             <div class="kpi-title">MAJOR CLAIM</div>
             <div class="kpi-value" id="kpi-top-issue" style="color: var(--danger);">-</div>
-            <div class="kpi-sub" id="kpi-top-issue-sub">0 incidencias</div>
+            <div class="kpi-sub" id="kpi-top-issue-sub">0 recorded findings</div>
         </div>
-        <div class="kpi-card warning">
+        <div class="kpi-card">
             <div class="kpi-title">HIGHEST AFFECTED CUSTOMER</div>
-            <div class="kpi-value" id="kpi-top-client" style="color: var(--warning);">-</div>
-            <div class="kpi-sub" id="kpi-top-client-sub">0 incidencias</div>
+            <div class="kpi-value" id="kpi-top-client" style="color: #ffb74d;">-</div>
+            <div class="kpi-sub" id="kpi-top-client-sub">0 findings</div>
         </div>
         <div class="kpi-card">
             <div class="kpi-title">SEBANGO / PART NUMBER</div>
-            <div class="kpi-value" id="kpi-top-sebango" style="color: var(--accent);">-</div>
+            <div class="kpi-value" id="kpi-top-sebango">-</div>
             <div class="kpi-sub" id="kpi-top-sebango-sub">PN: -</div>
         </div>
     </div>
@@ -605,30 +548,21 @@
     <div class="content-area">
         <div class="charts-column">
             <div class="chart-container wide">
-                <div class="chart-title">
-                    MONTHLY TREND IN REPORTS
-                    <span>Volumen acumulado por mes</span>
-                </div>
+                <div class="chart-title">MONTHLY TREND IN REPORTS</div>
                 <div class="canvas-wrapper">
                     <canvas id="trendChart"></canvas>
                 </div>
             </div>
 
             <div class="chart-container">
-                <div class="chart-title">
-                    DISTRIBUTION BY TYPE OF RECORD
-                    <span>Ordenado por frecuencia</span>
-                </div>
+                <div class="chart-title">DISTRIBUTION BY TYPE OF RECORD</div>
                 <div class="canvas-wrapper">
                     <canvas id="issueChart"></canvas>
                 </div>
             </div>
 
             <div class="chart-container">
-                <div class="chart-title">
-                    IMPACT BY CUSTOMER
-                    <span>Participación %</span>
-                </div>
+                <div class="chart-title">IMPACT BY CUSTOMER</div>
                 <div class="canvas-wrapper">
                     <canvas id="clientChart"></canvas>
                 </div>
@@ -645,15 +579,14 @@
                     <thead>
                         <tr>
                             <th>Date</th>
-                            <th>Mes</th>
+                            <th>Month</th>
                             <th>Sebango</th>
                             <th>Customer</th>
                             <th>Issue</th>
-                            <th style="text-align:center;">Qty</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td colspan="6" style="text-align: center; padding: 3vh; color: var(--text-muted);">Cargando datos desde Google Sheets...</td></tr>
+                        <tr><td colspan="5" style="text-align: center; padding: 2vh;">Cargando datos desde Google Sheets...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -668,9 +601,9 @@
 
     Chart.register(ChartDataLabels);
 
-    Chart.defaults.color = '#8c95a3';
+    Chart.defaults.color = '#9e9e9e';
     Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
-    Chart.defaults.font.family = "'Inter', system-ui, -apple-system, sans-serif";
+    Chart.defaults.font.family = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
 
     let rawData = [];
     let partCatalog = [];
@@ -710,28 +643,42 @@
                 }
             },
             error: function() {
-                syncText.innerText = 'SIN CONEXIÓN';
+                syncText.innerText = 'SIN CONEXION';
             }
         });
     }
 
-    document.getElementById('csvFileInput').addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (!file) return;
-
-        Papa.parse(file, {
-            header: true,
-            skipEmptyLines: true,
-            complete: function(results) {
-                initializeDataset(results.data);
-                document.getElementById('syncText').innerText = 'EN VIVO';
-            }
-        });
-    });
-
     function parseRowDate(rawDate) {
         if (!rawDate) return null;
         const str = rawDate.toString().trim();
+
+        const monthMap = {
+            ene: 0, enero: 0, jan: 0,
+            feb: 1, febrero: 1,
+            mar: 2, marzo: 2,
+            abr: 3, abril: 3, apr: 3,
+            may: 4, mayo: 4,
+            jun: 5, junio: 5,
+            jul: 6, julio: 6,
+            ago: 7, agosto: 7, aug: 7,
+            sep: 8, sept: 8, septiembre: 8,
+            oct: 9, octubre: 9,
+            nov: 10, noviembre: 10,
+            dic: 11, diciembre: 11, dec: 11
+        };
+
+        const textDateMatch = str.match(/^(\d{1,2})[-/\s]([a-zA-Z]+)(?:[-/\s](\d{2,4}))?$/);
+        if (textDateMatch) {
+            const day = parseInt(textDateMatch[1], 10);
+            const mKey = textDateMatch[2].toLowerCase();
+            if (monthMap.hasOwnProperty(mKey)) {
+                const year = textDateMatch[3]
+                    ? (textDateMatch[3].length === 2 ? 2000 + parseInt(textDateMatch[3], 10) : parseInt(textDateMatch[3], 10))
+                    : new Date().getFullYear();
+                const d = new Date(year, monthMap[mKey], day);
+                return isNaN(d.getTime()) ? null : d;
+            }
+        }
 
         if (/^\d{4}-\d{1,2}-\d{1,2}/.test(str)) {
             const parts = str.split(/[-/]/);
@@ -1019,7 +966,7 @@
             const sebKey = `${sebango}|${partNum}`;
             sebangoCount[sebKey] = (sebangoCount[sebKey] || 0) + qty;
 
-            const month = parseInt(row['MONTH'], 10) || (row['_DATE_OBJ'] ? row['_DATE_OBJ'].getMonth() + 1 : NaN);
+            const month = parseInt(row['MONTH'], 10);
             if (!isNaN(month) && month >= 1 && month <= 12) {
                 monthCount[month] += qty;
             }
@@ -1049,21 +996,21 @@
         const topIssue = getTopItem(issues);
         document.getElementById('kpi-top-issue').innerText = topIssue.key;
         const issuePct = totalQty > 0 ? ((topIssue.val / totalQty) * 100).toFixed(1) : 0;
-        document.getElementById('kpi-top-issue-sub').innerText = `${topIssue.val} incidencias (${issuePct}%)`;
+        document.getElementById('kpi-top-issue-sub').innerText = `${topIssue.val} records (${issuePct}%)`;
 
         const topClient = getTopItem(clients);
         document.getElementById('kpi-top-client').innerText = topClient.key;
         const clientPct = totalQty > 0 ? ((topClient.val / totalQty) * 100).toFixed(1) : 0;
-        document.getElementById('kpi-top-client-sub').innerText = `${topClient.val} incidencias (${clientPct}%)`;
+        document.getElementById('kpi-top-client-sub').innerText = `${topClient.val} incidents (${clientPct}%)`;
 
         const topSebango = getTopItem(sebangos);
         const sebParts = topSebango.key.split('|');
         document.getElementById('kpi-top-sebango').innerText = sebParts[0];
-        document.getElementById('kpi-top-sebango-sub').innerText = `PN: ${sebParts[1] || 'N/A'} (${topSebango.val} incidencias)`;
+        document.getElementById('kpi-top-sebango-sub').innerText = `PN: ${sebParts[1] || 'N/A'} (${topSebango.val} incidents)`;
     }
 
     function updateCharts(months, clients, issues) {
-        const monthLabels = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+        const monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Agu', 'Sep', 'Oct', 'Nov', 'Dec'];
         const monthData = Object.values(months);
 
         if (trendChartInstance) trendChartInstance.destroy();
@@ -1074,16 +1021,15 @@
                 datasets: [{
                     label: 'Volumen de Incidencias',
                     data: monthData,
-                    borderColor: '#a78bfa',
-                    backgroundColor: 'rgba(167, 139, 250, 0.14)',
-                    borderWidth: 2.5,
-                    pointBackgroundColor: '#2dd4bf',
-                    pointBorderColor: '#0e1014',
-                    pointBorderWidth: 2,
-                    pointRadius: 4.5,
-                    pointHoverRadius: 6.5,
+                    borderColor: '#bb86fc',
+                    backgroundColor: 'rgba(187, 134, 252, 0.15)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#03dac6',
+                    pointBorderColor: '#fff',
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
                     fill: true,
-                    tension: 0.35
+                    tension: 0.4
                 }]
             },
             options: {
@@ -1095,8 +1041,8 @@
                     datalabels: {
                         align: 'top',
                         anchor: 'end',
-                        color: '#eef1f5',
-                        font: { weight: '700', size: 10.5 },
+                        color: '#e0e0e0',
+                        font: { weight: 'bold', size: 11 },
                         formatter: (val) => val > 0 ? val : ''
                     }
                 },
@@ -1119,9 +1065,8 @@
                 datasets: [{
                     label: 'Frecuencia',
                     data: issueData,
-                    backgroundColor: '#f87171',
-                    borderRadius: 4,
-                    barPercentage: 0.72
+                    backgroundColor: '#cf6679',
+                    borderRadius: 4
                 }]
             },
             options: {
@@ -1134,14 +1079,14 @@
                     datalabels: {
                         align: 'right',
                         anchor: 'end',
-                        color: '#eef1f5',
-                        font: { weight: '700', size: 10.5 },
+                        color: '#e0e0e0',
+                        font: { weight: 'bold', size: 11 },
                         formatter: (val) => val
                     }
                 },
                 scales: {
                     x: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } },
-                    y: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+                    y: { grid: { display: false } }
                 }
             }
         });
@@ -1149,7 +1094,7 @@
         const sortedClients = Object.entries(clients).sort((a, b) => b[1] - a[1]);
         const clientLabels = sortedClients.map(item => item[0]);
         const clientData = sortedClients.map(item => item[1]);
-        const colors = ['#2dd4bf', '#a78bfa', '#fbbf24', '#f87171', '#38bdf8', '#4ade80', '#c084fc', '#fb923c'];
+        const colors = ['#03dac6', '#bb86fc', '#ffb74d', '#cf6679', '#4db6ac', '#7986cb'];
 
         if (clientChartInstance) clientChartInstance.destroy();
         clientChartInstance = new Chart(document.getElementById('clientChart'), {
@@ -1159,23 +1104,22 @@
                 datasets: [{
                     data: clientData,
                     backgroundColor: colors,
-                    borderColor: '#16191f',
-                    borderWidth: 2,
-                    hoverOffset: 5
+                    borderWidth: 0,
+                    hoverOffset: 4
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                cutout: '62%',
+                cutout: '65%',
                 plugins: {
                     legend: {
                         position: 'right',
-                        labels: { boxWidth: 11, padding: 9, font: { size: 10.5 }, color: '#eef1f5' }
+                        labels: { boxWidth: 12, font: { size: 11 }, color: '#e0e0e0' }
                     },
                     datalabels: {
-                        color: '#0e1014',
-                        font: { weight: '700', size: 10.5 },
+                        color: '#121212',
+                        font: { weight: 'bold', size: 11 },
                         formatter: (val, ctx) => {
                             const sum = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
                             const pct = Math.round((val / sum) * 100);
@@ -1193,7 +1137,7 @@
         tbody.innerHTML = '';
 
         if (data.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 3vh; color: var(--text-muted);">Sin registros para los criterios seleccionados.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 2vh;">No hay registros que coincidan con los filtros actuales.</td></tr>';
             return;
         }
 
@@ -1202,18 +1146,16 @@
         displayData.forEach(row => {
             const tr = document.createElement('tr');
             const issueText = row['ISSUE'] || '';
-            let badgeClass = 'badge-info';
-
-            if (issueText.includes('MIX')) badgeClass = 'badge-warning';
-            else if (issueText.includes('MISSING') || issueText.includes('SHORT') || issueText.includes('DAMAGE')) badgeClass = 'badge-danger';
+            let issueColor = '';
+            if (issueText.includes('MIX')) issueColor = 'color: #ffb74d;';
+            else if (issueText.includes('MISSING') || issueText.includes('SHORT')) issueColor = 'color: #cf6679;';
 
             tr.innerHTML = `
-                <td style="white-space:nowrap;">${row['DATE'] || '-'}</td>
-                <td>${row['MONTH'] || '-'}</td>
-                <td><strong>${row['SEBANGO'] || '-'}</strong></td>
-                <td>${row['CUSTOMER'] || '-'}</td>
-                <td><span class="badge ${badgeClass}">${issueText}</span></td>
-                <td style="text-align:center; font-weight:700; color:var(--accent-secondary);">${row['QTY'] || '1'}</td>
+                <td>${row['DATE'] || ''}</td>
+                <td>${row['MONTH'] || ''}</td>
+                <td><strong>${row['SEBANGO'] || ''}</strong></td>
+                <td>${row['CUSTOMER'] || ''}</td>
+                <td style="${issueColor} font-weight: 500;">${issueText}</td>
             `;
             tbody.appendChild(tr);
         });
@@ -1225,7 +1167,7 @@
 
         const opt = {
             margin: 0,
-            filename: `Dashboard_Seguimiento_${new Date().toISOString().slice(0, 10)}.pdf`,
+            filename: `Dashboard_Indicadores_Produccion_${new Date().toISOString().slice(0, 10)}.pdf`,
             image: { type: 'jpeg', quality: 1.0 },
             html2canvas: {
                 scale: 2,
